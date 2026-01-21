@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Movie Recommender</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎬 Smart Movie Recommender</h1>
+    <p>Select your mood</p>
+
+    <form method="POST">
+        <button name="mood" value="happy">😊 Happy</button>
+        <button name="mood" value="sad">😢 Sad</button>
+        <button name="mood" value="comedy">😂 Comedy</button>
+        <button name="mood" value="horror">😱 Horror</button>
+        <button name="mood" value="peaceful">😌 Peaceful</button>
+    </form>
+
+    {% if movies %}
+        <h2>Movies for "{{ mood }}" mood</h2>
+        <ul>
+            {% for movie in movies %}
+                <li>{{ movie }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+
+</body>
+</html>
